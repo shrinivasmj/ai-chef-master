@@ -1,41 +1,108 @@
 # AI Chef-Master
 
-A React app that generates recipes from a list of ingredients using Groq.
-Generated recipes include a quick overview, optional ingredient upgrades, and beginner-friendly numbered steps.
+An AI-powered recipe generator that creates delicious recipes from your available ingredients using Groq AI.
 
-## Accounts and demo access
+Generated recipes include a quick overview, optional ingredient upgrades, and beginner-friendly numbered cooking instructions.
+
+## 🌐 Live Demo
+
+**Visit AI Chef-Master:** [https://ai-chef-master-shrinivasmj.onrender.com](https://ai-chef-master-shrinivasmj.onrender.com)
+
+## ✨ Features
+
+- Generate recipes using available ingredients.
+- AI-powered recipe generation with Groq.
+- Beginner-friendly cooking instructions.
+- Optional ingredient suggestions.
+- User registration and login.
+- Demo access without registration.
+- Pooja AI cooking assistant for recipe-specific questions.
+
+## Accounts and Demo Access
 
 - Create an account at `/signup` or sign in at `/login`.
 - Passwords are hashed with Node.js `scrypt`; the server stores only password hashes and hashed session tokens.
 - Accounts and sessions are stored in `data/auth-store.json` by default. This file is ignored by Git. Set `AUTH_DATA_FILE` to change its location.
 - JSON storage is intended for a single API server process. Use a shared database before running multiple API instances.
-- Use **Try demo** on the landing or login page to open a guest session without registering. Demo sessions can use recipe generation when `GROQ_API_KEY` is configured.
-- After generating a recipe, ask Pooja recipe-specific cooking questions in the side chat. Set `GROQ_RECIPE_CHAT_API_KEY` to a separate Groq key; it is read only by the API server.
+- Use **Try demo** on the landing or login page to open a guest session without registering.
+- After generating a recipe, ask Pooja recipe-specific cooking questions in the side chat.
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React 19, JavaScript, CSS
+- **Build Tool:** Vite
+- **Backend:** Node.js
+- **AI Integration:** Groq API
+- **Authentication:** Node.js scrypt
+- **API Communication:** OpenAI-compatible SDK
 
 ## Setup
 
-1. Install dependencies:
+1. Clone the repository:
 
-   ```sh
+   ```bash
+   git clone https://github.com/shrinivasmj/ai-chef-master.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd ai-chef-master
+   ```
+
+3. Install dependencies:
+
+   ```bash
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and set `GROQ_API_KEY` to your Groq API key. Keep this key server-side; do not use a `VITE_` variable for it.
+4. Copy `.env.example` to `.env` and configure your API keys:
 
-3. Start the API server in one terminal:
+   ```env
+   GROQ_API_KEY=your_groq_api_key
+   GROQ_RECIPE_CHAT_API_KEY=your_groq_api_key
+   ```
 
-   ```sh
+   Keep API keys server-side. Never commit `.env` or expose keys through `VITE_` variables.
+
+5. Start the API server:
+
+   ```bash
    npm run api
    ```
 
-4. Start the frontend in a second terminal:
+6. Start the frontend in a second terminal:
 
-   ```sh
+   ```bash
    npm run dev
    ```
 
-5. Open the local URL printed by Vite, usually `http://localhost:5173`.
+7. Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-The Vite development server proxies `/api` requests to the API server on port 3001. For production, configure the hosting platform to route `/api` to the Node API server.
+The Vite development server proxies `/api` requests to the API server on port 3001.
 
-Set `NODE_ENV=production` when deploying behind HTTPS so authentication cookies use the `Secure` attribute. Never commit `.env` or `data/auth-store.json`.
+## 🚀 Production Deployment
+
+AI Chef-Master is deployed on Render.
+
+- **Hosting:** Render
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm run api`
+- **Frontend:** React production build served from the `dist` directory.
+- **Backend:** Node.js HTTP server.
+
+Configure these environment variables in Render:
+
+- `GROQ_API_KEY`
+- `GROQ_RECIPE_CHAT_API_KEY`
+- `NODE_ENV=production`
+
+Never commit `.env` or `data/auth-store.json`.
+
+## 📌 GitHub Repository
+
+[View Source Code on GitHub](https://github.com/shrinivasmj/ai-chef-master)
+
+## 👨‍💻 Author
+
+**Shrinivas Mj**

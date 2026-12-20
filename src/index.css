@@ -1,0 +1,19 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #f5f0e8;
+  color: #302820;
+  font-family: Inter, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}

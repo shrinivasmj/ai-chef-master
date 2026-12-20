@@ -4,9 +4,8 @@ An AI-powered recipe generator that creates delicious recipes from your availabl
 
 Generated recipes include a quick overview, optional ingredient upgrades, and beginner-friendly numbered cooking instructions.
 
-## 🌐 Live Demo
 
-**Visit AI Chef-Master:** [https://ai-chef-master-shrinivasmj.onrender.com](https://ai-chef-master-shrinivasmj.onrender.com)
+🚀 **Live Website:** [Open AI Chef Master](https://ai-chef-master-shrinivasmj.onrender.com)
 
 ## ✨ Features
 
